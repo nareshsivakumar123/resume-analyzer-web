@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🚀 AI Resume Analyzer</h1>
+        <p>Smart Resume Screening for Students & Professionals</p>
+    </div>
+
+    <div class="upload-box">
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+            <input type="file" name="resume" accept=".pdf" required>
+            <button type="submit">Analyze Resume</button>
+        </form>
+    </div>
+
+    {% if score %}
+    <div class="result">
+
+        <h2>📊 Resume Score: {{ score }}/100</h2>
+
+        <div class="card">
+            <h3>✅ Skills Found</h3>
+            <p>{{ found_skills }}</p>
+        </div>
+
+        <div class="card">
+            <h3>❌ Missing Skills</h3>
+            <p>{{ missing_skills }}</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Interview Questions</h3>
+            <ul>
+                {% for q in questions %}
+                <li>{{ q }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p>Powered by Python • Flask • AI</p>
+    </div>
+
+</div>
+
+</body>
+</html>
